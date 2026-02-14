@@ -1,7 +1,6 @@
 /* ============================================
    VALENTINE'S DAY WEBSITE - MAIN SCRIPT
    ============================================ */
-
 let partnerName = "";
 let noCount = 0;
 let cameraActive = false;
