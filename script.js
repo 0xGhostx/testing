@@ -55,14 +55,14 @@ window.addEventListener("DOMContentLoaded", () => {
 // ============================================
 async function setupCamera() {
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: { ideal: "environment" }, // rear camera
-        width: { ideal: 1920 },
-        height: { ideal: 1080 },
-      },
-      audio: false,
-    });
+    // const stream = await navigator.mediaDevices.getUserMedia({
+    //   video: {
+    //     facingMode: { ideal: "environment" }, // rear camera
+    //     width: { ideal: 1920 },
+    //     height: { ideal: 1080 },
+    //   },
+    //   audio: false,
+    // });
 
     const cameraFeed = document.getElementById("cameraFeed");
     cameraFeed.srcObject = stream;
