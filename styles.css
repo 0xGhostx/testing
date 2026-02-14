@@ -1,0 +1,667 @@
+/* ============================================
+   VALENTINE'S DAY WEBSITE - STYLES
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: #1a0a0a;
+}
+
+/* ============================================
+   CAMERA FEED BACKGROUND
+   ============================================ */
+#cameraFeed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    display: none;
+}
+
+#cameraFeed.active {
+    display: block;
+}
+
+/* ============================================
+   VALENTINE FALLBACK BACKGROUND
+   ============================================ */
+.valentine-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: linear-gradient(135deg, #1a0011 0%, #3d0025 25%, #5c0a2e 50%, #8b1a4a 75%, #c2185b 100%);
+    overflow: hidden;
+}
+
+.valentine-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255, 105, 135, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 64, 129, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(233, 30, 99, 0.2) 0%, transparent 60%);
+}
+
+.valentine-bg.hidden {
+    display: none;
+}
+
+/* Floating hearts background */
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.heart {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.6;
+    animation: floatHeart linear infinite;
+}
+
+.h1  { left: 5%;  font-size: 20px; animation-duration: 12s; animation-delay: 0s; }
+.h2  { left: 12%; font-size: 28px; animation-duration: 15s; animation-delay: 2s; }
+.h3  { left: 20%; font-size: 18px; animation-duration: 10s; animation-delay: 4s; }
+.h4  { left: 30%; font-size: 32px; animation-duration: 14s; animation-delay: 1s; }
+.h5  { left: 40%; font-size: 22px; animation-duration: 11s; animation-delay: 3s; }
+.h6  { left: 50%; font-size: 26px; animation-duration: 13s; animation-delay: 5s; }
+.h7  { left: 60%; font-size: 20px; animation-duration: 16s; animation-delay: 0s; }
+.h8  { left: 70%; font-size: 30px; animation-duration: 12s; animation-delay: 2s; }
+.h9  { left: 78%; font-size: 24px; animation-duration: 14s; animation-delay: 4s; }
+.h10 { left: 88%; font-size: 18px; animation-duration: 10s; animation-delay: 1s; }
+.h11 { left: 15%; font-size: 22px; animation-duration: 13s; animation-delay: 6s; }
+.h12 { left: 35%; font-size: 26px; animation-duration: 11s; animation-delay: 3s; }
+.h13 { left: 55%; font-size: 20px; animation-duration: 15s; animation-delay: 7s; }
+.h14 { left: 75%; font-size: 28px; animation-duration: 12s; animation-delay: 5s; }
+.h15 { left: 92%; font-size: 24px; animation-duration: 14s; animation-delay: 2s; }
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   OVERLAY
+   ============================================ */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+
+/* ============================================
+   SCREENS
+   ============================================ */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================
+   SCREEN 1: WELCOME
+   ============================================ */
+.welcome-content {
+    text-align: center;
+    padding: 30px;
+    max-width: 420px;
+    width: 90%;
+}
+
+.welcome-hearts {
+    font-size: 40px;
+    margin-bottom: 15px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.welcome-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 42px;
+    color: #ff6b8a;
+    text-shadow: 0 0 30px rgba(255, 107, 138, 0.6), 0 2px 10px rgba(0,0,0,0.5);
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.welcome-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 16px;
+    margin-bottom: 35px;
+    font-style: italic;
+}
+
+.name-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+}
+
+#nameInput {
+    width: 100%;
+    max-width: 300px;
+    padding: 14px 20px;
+    border: 2px solid rgba(255, 107, 138, 0.5);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 17px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#nameInput::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#nameInput:focus {
+    border-color: #ff6b8a;
+    box-shadow: 0 0 20px rgba(255, 107, 138, 0.4);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-start {
+    padding: 16px 36px;
+    font-size: 18px;
+    color: #fff;
+    background: linear-gradient(135deg, #e91e63, #ff6b8a);
+    border-radius: 50px;
+    box-shadow: 0 6px 25px rgba(233, 30, 99, 0.5);
+    letter-spacing: 0.5px;
+}
+
+.btn-start:hover, .btn-start:active {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 35px rgba(233, 30, 99, 0.7);
+}
+
+.btn-start:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   SCREEN 2: VIDEO
+   ============================================ */
+.video-container {
+    position: relative;
+    width: 90%;
+    max-width: 560px;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 107, 138, 0.3);
+    border: 3px solid rgba(255, 107, 138, 0.4);
+    background: #000;
+    height: 40%;
+    transform: scale(1.2);
+}
+
+#valentineVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+#valentineVideo.active {
+    display: block;
+}
+
+/* Video Fallback - Animated Card */
+.video-fallback {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a0011, #3d0025, #5c0a2e);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.video-fallback::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 105, 135, 0.15) 0%, transparent 70%);
+    animation: rotateGlow 8s linear infinite;
+}
+
+@keyframes rotateGlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.card-inner {
+    text-align: center;
+    z-index: 1;
+    position: relative;
+    padding: 40px 20px;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: autoScrollText 11s linear forwards;
+}
+
+@keyframes autoScrollText {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-20%); }
+}
+
+.card-heart {
+    font-size: 50px;
+    animation: heartBeat 1.2s ease-in-out infinite;
+    opacity: 0;
+    animation-delay: 0.5s;
+    animation-fill-mode: forwards;
+}
+
+.card-heart2 {
+    font-size: 40px;
+    animation: heartBeat 1.2s ease-in-out infinite;
+    opacity: 0;
+    animation-delay: 7s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.2); }
+    60% { transform: scale(1); }
+}
+
+.card-text-line {
+    font-family: 'Dancing Script', cursive;
+    color: #ff6b8a;
+    font-size: 26px;
+    opacity: 0;
+    transform: translateY(20px);
+    text-shadow: 0 0 20px rgba(255, 107, 138, 0.5);
+    margin: 8px 0;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.line1 { animation: revealLine 0.8s ease forwards 1.5s; }
+.line2 { animation: revealLine 0.8s ease forwards 2.5s; }
+.line3 { animation: revealLine 0.8s ease forwards 3.5s; font-size: 30px; color: #fff; }
+.card-sparkles {
+    font-size: 28px;
+    opacity: 0;
+    animation: revealLine 0.8s ease forwards 4.5s;
+    margin: 8px 0;
+}
+.line4 { animation: revealLine 0.8s ease forwards 5.5s; }
+.line5 { animation: revealLine 0.8s ease forwards 6.5s; }
+.line6 { animation: revealLine 0.8s ease forwards 8s; color: #fff; }
+.line7 { animation: revealLine 0.8s ease forwards 9s; font-size: 30px; color: #fff; }
+
+@keyframes revealLine {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-skip {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 10px 24px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 20;
+}
+
+.btn-skip:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* ============================================
+   SCREEN 3: THE QUESTION
+   ============================================ */
+.question-content {
+    text-align: center;
+    padding: 30px;
+    max-width: 450px;
+    width: 90%;
+}
+
+.question-hearts {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.question-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 36px;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(255, 107, 138, 0.6), 0 2px 10px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+    line-height: 1.3;
+}
+
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn-yes {
+    padding: 16px 40px;
+    font-size: 22px;
+    color: #fff;
+    background: linear-gradient(135deg, #e91e63, #ff6b8a);
+    border-radius: 50px;
+    box-shadow: 0 6px 25px rgba(233, 30, 99, 0.5);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-yes:hover, .btn-yes:active {
+    transform: scale(1.05);
+    box-shadow: 0 8px 35px rgba(233, 30, 99, 0.7);
+}
+
+.btn-no {
+    padding: 12px 28px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-no:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.no-message {
+    margin-top: 20px;
+    color: #ff6b8a;
+    font-size: 15px;
+    min-height: 24px;
+    font-style: italic;
+    animation: fadeIn 0.5s ease;
+}
+
+/* YES button growing animation */
+.btn-yes.grow {
+    animation: growPulse 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes growPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* ============================================
+   SCREEN 4: CELEBRATION
+   ============================================ */
+#screen-celebration {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+#fireworksCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 11;
+    pointer-events: none;
+}
+
+.celebration-content {
+    z-index: 12;
+    text-align: center;
+    padding: 30px;
+    animation: celebrationEntry 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes celebrationEntry {
+    0% { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+    60% { transform: scale(1.1) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.celebration-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 55px;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(255, 107, 138, 0.8), 0 0 80px rgba(233, 30, 99, 0.4);
+    margin-bottom: 10px;
+}
+
+.celebration-text {
+    font-size: 22px;
+    color: #ff9eb5;
+    margin-bottom: 25px;
+    font-family: 'Dancing Script', cursive;
+}
+
+.celebration-hearts {
+    font-size: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.celebration-hearts span {
+    animation: celebHeartBounce 0.6s ease infinite;
+}
+.celebration-hearts span:nth-child(1) { animation-delay: 0s; }
+.celebration-hearts span:nth-child(2) { animation-delay: 0.1s; }
+.celebration-hearts span:nth-child(3) { animation-delay: 0.2s; }
+.celebration-hearts span:nth-child(4) { animation-delay: 0.3s; }
+.celebration-hearts span:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes celebHeartBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-15px) scale(1.2); }
+}
+
+.celebration-footer {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 107, 138, 0.5);
+}
+
+/* ============================================
+   CONFETTI PIECES (CSS based extra)
+   ============================================ */
+.confetti-piece {
+    position: fixed;
+    z-index: 15;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(720deg) scale(0.5);
+    }
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+   ============================================ */
+@media (max-width: 480px) {
+    .welcome-title {
+        font-size: 34px;
+    }
+
+    .question-text {
+        font-size: 28px;
+    }
+
+    .celebration-title {
+        font-size: 42px;
+    }
+
+    .card-text-line {
+        font-size: 20px;
+    }
+
+    .line3, .line7 {
+        font-size: 24px;
+    }
+
+    .card-heart {
+        font-size: 40px;
+    }
+
+    .btn-start {
+        padding: 14px 28px;
+        font-size: 16px;
+    }
+
+    .video-container {
+        width: 95%;
+    }
+}
+
+@media (max-width: 360px) {
+    .welcome-title {
+        font-size: 28px;
+    }
+
+    .question-text {
+        font-size: 24px;
+    }
+
+    .celebration-title {
+        font-size: 36px;
+    }
+}
+
+/* Landscape on mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .welcome-content, .question-content {
+        padding: 15px;
+    }
+
+    .welcome-title {
+        font-size: 28px;
+        margin-bottom: 5px;
+    }
+
+    .welcome-hearts, .question-hearts {
+        font-size: 30px;
+        margin-bottom: 5px;
+    }
+
+    .welcome-subtitle {
+        margin-bottom: 15px;
+    }
+
+    .question-text {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .celebration-title {
+        font-size: 36px;
+    }
+}

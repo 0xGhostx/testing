@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>💕 Happy Valentine's Day 💕</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Camera Background (live feed) -->
+    <video id="cameraFeed" autoplay playsinline muted></video>
+
+    <!-- Fallback Valentine Background -->
+    <div id="valentineBg" class="valentine-bg">
+      <div class="floating-hearts">
+        <span class="heart h1">💕</span>
+        <span class="heart h2">❤️</span>
+        <span class="heart h3">💖</span>
+        <span class="heart h4">💗</span>
+        <span class="heart h5">💘</span>
+        <span class="heart h6">❤️</span>
+        <span class="heart h7">💕</span>
+        <span class="heart h8">💖</span>
+        <span class="heart h9">💗</span>
+        <span class="heart h10">💘</span>
+        <span class="heart h11">❤️</span>
+        <span class="heart h12">💕</span>
+        <span class="heart h13">💖</span>
+        <span class="heart h14">💗</span>
+        <span class="heart h15">💘</span>
+      </div>
+    </div>
+
+    <!-- Overlay for darkening background -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- SCREEN 1: Welcome / Name Input -->
+    <div id="screen-welcome" class="screen active">
+      <div class="welcome-content">
+        <div class="welcome-hearts">💕💕💕</div>
+        <h1 class="welcome-title">Happy Valentine's Day</h1>
+        <p class="welcome-subtitle" id="welcomeSubtitle">For My Lolita😘💕</p>
+        <div class="name-input-group">
+          <button
+            id="startBtn"
+            class="btn btn-start"
+            onclick="startExperience()"
+          >
+            💝 Open My Valentine 💝
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: Video Playing -->
+    <div id="screen-video" class="screen">
+      <div class="video-container">
+        <!-- Cloudinary Video Player -->
+        <iframe
+          id="cloudinaryPlayer"
+          width="100%"
+          height="100%"
+          src="https://player.cloudinary.com/embed/?cloud_name=djcpcbiyd&public_id=valentine_r8pjba&autoplay=true&hideTimeline=true"
+          frameborder="0"
+          allow="
+            accelerometer;
+            autoplay;
+            clipboard-write;
+            encrypted-media;
+            gyroscope;
+            picture-in-picture;
+          "
+          allowfullscreen
+          style="display: none"
+        >
+        </iframe>
+        <!-- Fallback animated valentine card if no video file -->
+        <div id="videoFallback" class="video-fallback">
+          <div class="card-inner">
+            <div class="card-heart">❤️</div>
+            <div class="card-text-line line1">Every moment</div>
+            <div class="card-text-line line2">with you</div>
+            <div class="card-text-line line3">is magical</div>
+            <div class="card-sparkles">✨💫✨</div>
+            <div class="card-text-line line4">You make my heart</div>
+            <div class="card-text-line line5">skip a beat</div>
+            <div class="card-heart2">💕</div>
+            <div class="card-text-line line6">I have something</div>
+            <div class="card-text-line line7">to ask you...</div>
+          </div>
+        </div>
+      </div>
+      <button id="skipBtn" class="btn btn-skip" onclick="skipVideo()">
+        Go ➜
+      </button>
+    </div>
+
+    <!-- SCREEN 3: The Question -->
+    <div id="screen-question" class="screen">
+      <div class="question-content">
+        <div class="question-hearts">💘</div>
+        <h2 id="questionText" class="question-text">
+          Will you be my Valentine?
+        </h2>
+        <div class="button-group">
+          <button id="yesBtn" class="btn btn-yes" onclick="sayYes()">
+            YES 💖
+          </button>
+          <button id="noBtn" class="btn btn-no" onclick="sayNo()">no 😢</button>
+        </div>
+        <p id="noMessage" class="no-message"></p>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: Celebration -->
+    <div id="screen-celebration" class="screen">
+      <canvas id="fireworksCanvas"></canvas>
+      <div class="celebration-content">
+        <h1 class="celebration-title" id="celebrationTitle">🎉 YAY! 🎉</h1>
+        <p class="celebration-text" id="celebrationText">
+          I knew you'd say yes!
+        </p>
+        <div class="celebration-hearts">
+          <span>💕</span><span>💖</span><span>💗</span><span>💘</span
+          ><span>❤️</span>
+        </div>
+        <p class="celebration-footer">Happy Valentine's Day, my love! 💝</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
